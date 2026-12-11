@@ -1,0 +1,196 @@
+{
+  "format_version": 1,
+  "seed": 2026,
+  "split_sizes": {
+    "train": 300,
+    "valid": 100,
+    "test": 100
+  },
+  "catalog": [
+    {
+      "code": 0,
+      "event": "home",
+      "description": "Opens the shop's home page."
+    },
+    {
+      "code": 1,
+      "event": "search",
+      "description": "Submits a search query and sees the results list."
+    },
+    {
+      "code": 2,
+      "event": "view",
+      "description": "Opens a product detail page."
+    },
+    {
+      "code": 3,
+      "event": "add_to_cart",
+      "description": "Adds the product being viewed to the shopping cart."
+    },
+    {
+      "code": 4,
+      "event": "cart",
+      "description": "Opens the shopping cart to review its contents."
+    },
+    {
+      "code": 5,
+      "event": "checkout",
+      "description": "Completes checkout and places an order."
+    },
+    {
+      "code": 6,
+      "event": "leave",
+      "description": "Leaves the site; the session ends."
+    }
+  ],
+  "segments": [
+    {
+      "name": "browser",
+      "description": "Lands on the home page and wanders between products; rarely buys.",
+      "prior": 0.45,
+      "start": {
+        "home": 0.65,
+        "search": 0.1,
+        "view": 0.25
+      },
+      "transitions": {
+        "home": {
+          "search": 0.1,
+          "view": 0.7,
+          "cart": 0.02,
+          "leave": 0.18
+        },
+        "search": {
+          "home": 0.05,
+          "search": 0.05,
+          "view": 0.7,
+          "leave": 0.2
+        },
+        "view": {
+          "home": 0.15,
+          "search": 0.05,
+          "view": 0.58,
+          "add_to_cart": 0.04,
+          "leave": 0.18
+        },
+        "add_to_cart": {
+          "home": 0.1,
+          "search": 0.05,
+          "view": 0.55,
+          "cart": 0.1,
+          "leave": 0.2
+        },
+        "cart": {
+          "home": 0.15,
+          "view": 0.3,
+          "checkout": 0.05,
+          "leave": 0.5
+        },
+        "checkout": {
+          "home": 0.1,
+          "view": 0.1,
+          "leave": 0.8
+        }
+      }
+    },
+    {
+      "name": "comparer",
+      "description": "Searches and alternates between results and products; often abandons the cart.",
+      "prior": 0.35,
+      "start": {
+        "home": 0.15,
+        "search": 0.75,
+        "view": 0.1
+      },
+      "transitions": {
+        "home": {
+          "search": 0.8,
+          "view": 0.1,
+          "leave": 0.1
+        },
+        "search": {
+          "search": 0.1,
+          "view": 0.82,
+          "leave": 0.08
+        },
+        "view": {
+          "search": 0.52,
+          "view": 0.22,
+          "add_to_cart": 0.14,
+          "cart": 0.02,
+          "leave": 0.1
+        },
+        "add_to_cart": {
+          "search": 0.45,
+          "view": 0.15,
+          "cart": 0.3,
+          "leave": 0.1
+        },
+        "cart": {
+          "search": 0.2,
+          "view": 0.15,
+          "checkout": 0.2,
+          "leave": 0.45
+        },
+        "checkout": {
+          "search": 0.1,
+          "leave": 0.9
+        }
+      }
+    },
+    {
+      "name": "buyer",
+      "description": "Goal-directed: search, view, add to cart, check out.",
+      "prior": 0.2,
+      "start": {
+        "home": 0.2,
+        "search": 0.5,
+        "view": 0.3
+      },
+      "transitions": {
+        "home": {
+          "search": 0.65,
+          "view": 0.25,
+          "cart": 0.05,
+          "leave": 0.05
+        },
+        "search": {
+          "search": 0.05,
+          "view": 0.9,
+          "leave": 0.05
+        },
+        "view": {
+          "search": 0.08,
+          "view": 0.17,
+          "add_to_cart": 0.65,
+          "cart": 0.05,
+          "leave": 0.05
+        },
+        "add_to_cart": {
+          "view": 0.15,
+          "cart": 0.65,
+          "checkout": 0.15,
+          "leave": 0.05
+        },
+        "cart": {
+          "view": 0.05,
+          "checkout": 0.85,
+          "leave": 0.1
+        },
+        "checkout": {
+          "view": 0.05,
+          "leave": 0.95
+        }
+      }
+    }
+  ],
+  "dwell_mean_seconds": {
+    "home": 20.0,
+    "search": 25.0,
+    "view": 45.0,
+    "add_to_cart": 8.0,
+    "cart": 30.0,
+    "checkout": 90.0,
+    "leave": 0.0
+  }
+}

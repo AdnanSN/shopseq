@@ -1,0 +1,8 @@
+{
+  "type_to_segment": [
+    "browser",
+    "comparer",
+    "buyer"
+  ],
+  "note": "Display names only, matched to hidden segments on test data during evaluation; the model never sees them."
+}

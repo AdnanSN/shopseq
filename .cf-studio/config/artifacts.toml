@@ -1,0 +1,61 @@
+# Constructor Studio artifacts registry
+
+[[systems]]
+name = "Shop Session Next-Event Predictor"
+slug = "shopseq"
+kit = "sdlc"
+children = []
+
+[[systems.artifacts]]
+name = "Product Requirements"
+path = "architecture/PRD.md"
+kind = "PRD"
+traceability = "DOCS-ONLY"
+
+[[systems.artifacts]]
+name = "ADR 0001: latent-segment Markov mixture as the prediction model"
+path = "architecture/ADR/0001-latent-segment-markov-mixture-v1.md"
+kind = "ADR"
+traceability = "DOCS-ONLY"
+
+[[systems.artifacts]]
+name = "ADR 0002: evaluation protocol (session bootstrap + Bayes ceiling)"
+path = "architecture/ADR/0002-evaluation-protocol-v1.md"
+kind = "ADR"
+traceability = "DOCS-ONLY"
+
+[[systems.artifacts]]
+name = "System Design"
+path = "architecture/DESIGN.md"
+kind = "DESIGN"
+traceability = "FULL"
+
+[[systems.artifacts]]
+name = "Design Decomposition"
+path = "architecture/DECOMPOSITION.md"
+kind = "DECOMPOSITION"
+traceability = "DOCS-ONLY"
+
+[[systems.artifacts]]
+name = "Feature: session generator"
+path = "architecture/features/generator.md"
+kind = "FEATURE"
+traceability = "FULL"
+
+[[systems.artifacts]]
+name = "Feature: next-event models"
+path = "architecture/features/models.md"
+kind = "FEATURE"
+traceability = "FULL"
+
+[[systems.artifacts]]
+name = "Feature: benchmark and statistical evaluation"
+path = "architecture/features/benchmark.md"
+kind = "FEATURE"
+traceability = "FULL"
+
+[[systems.codebase]]
+name = "Source Code"
+path = "src/shopseq"
+extensions = [".py"]
+single_line_comments = ["#"]
