@@ -50,8 +50,8 @@ structure, so reaching the ceiling here is not a claim about real data.
 Requires Python 3.10 or newer. The only runtime dependencies are NumPy and Matplotlib.
 
 ```bash
-git clone <this repository>
-cd <repository folder>
+git clone https://github.com/AdnanSN/shopseq.git
+cd shopseq
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
