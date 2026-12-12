@@ -207,3 +207,8 @@ architecture/      PRD, ADRs, DESIGN, DECOMPOSITION and FEATURE specs (Construct
   model that allows both, and the ceiling would then have to be estimated rather than computed.
 - Confidence intervals cover test-set sampling for one trained model. The learning curve shows variation across
   independent training sets separately.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the project's own code, documents and results. The Constructor Studio files
+under `.cf-studio/` come from [Constructor Fabric](https://github.com/constructorfabric) and are not covered by it.
