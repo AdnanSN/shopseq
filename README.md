@@ -61,7 +61,7 @@ Then:
 
 ```bash
 shopseq benchmark --quick          # smoke test of the whole pipeline (a few seconds)
-shopseq benchmark                  # the full benchmark: rewrites results/ (about 2 minutes)
+shopseq benchmark                  # the full benchmark: rewrites results/ (under 2 minutes)
 shopseq predict --events "search,view,add_to_cart"
 shopseq demo                       # replay test sessions: predictions, hits and misses
 python -m pytest                   # 86 tests, about 10 seconds
@@ -70,7 +70,10 @@ python -m pytest                   # 86 tests, about 10 seconds
 The tests cover 95% of the source lines (`coverage run --source=src/shopseq -m pytest`, then `coverage report`).
 
 `shopseq benchmark` is deterministic: two runs with the same seed and library versions (recorded in
-`results/run_info.json`) write byte-identical `metrics.json`, `REPORT.md`, figures and model files. `predict` and `demo` use the models saved in `results/models`.
+`results/run_info.json`) write byte-identical `metrics.json`, `REPORT.md`, figures and model files. Newer libraries
+give the same numbers: a fresh clone installed with NumPy 2.5.5 and Matplotlib 3.11.2 (the committed results used
+1.26.4 and 3.9.2) reproduced `metrics.json` and `REPORT.md` byte for byte. Only the figures' rendering and the last
+digits of two model files (relative differences below 1e-11) changed. `predict` and `demo` use the models saved in `results/models`.
 
 ### Example: `shopseq predict`
 
