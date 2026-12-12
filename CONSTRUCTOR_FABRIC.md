@@ -10,12 +10,12 @@ into the code by a marker or flagged by the validator.
 ```bash
 uv tool install git+https://github.com/constructorfabric/studio.git     # constructor-studio 1.8.1.dev14
 cfs init --project-name shop-next-event --yes                           # installs the SDLC kit v1.2.1 into .cf-studio/
-cfs generate-agents --agent claude -y                                   # skills and agents for the coding agent
+cfs generate-agents --agent <agent> -y                                  # skills and agents for your AI coding agent
 ```
 
 [`.cf-studio/config/artifacts.toml`](.cf-studio/config/artifacts.toml) registers the system (`shopseq`), its artifacts
-and the code tree (`src/shopseq`, Python, `#` comments). `AGENTS.md` and `CLAUDE.md` are Studio's entry points for AI
-coding agents. Claude Code was the coding agent for this project.
+and the code tree (`src/shopseq`, Python, `#` comments). `AGENTS.md` and the agent-specific file next to it are
+Studio's entry points for AI coding agents.
 
 ## The artifact chain
 
